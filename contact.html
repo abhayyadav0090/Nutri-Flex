@@ -1,54 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NutriFlex Gym - Contact Us</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriFlex Lab &mdash; Biometric Assessment &amp; Consultation Portal</title>
+  <meta name="description" content="Submit fitness coaching intake with synced BMR, TDEE, BMI metrics and persistent local consultation log." />
+  <meta name="theme-color" content="#070b0a" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
 </head>
-<body>
+<body data-page="contact">
+  <div class="ambient-mesh" aria-hidden="true"></div>
 
-  <header>
-    <h1>Welcome to NutriFlex Gym</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="diet.html">Diet Plans</a></li>
-        <li><a href="exercise.html">Exercise Routines</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">NutriFlex Lab</div>
+          <div class="brand-tag">Biometric Nutrition &amp; Strength Engine</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Metabolic Lab</a></li>
+          <li><a href="diet.html">7-Day Diet Planner</a></li>
+          <li><a href="exercise.html">Strength &amp; 1RM</a></li>
+          <li><a href="contact.html" class="active">Assessment Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" id="theme-toggle" class="btn btn-icon" aria-label="Toggle color theme" title="Toggle theme">
+          <span id="theme-icon">&#9790;</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <h2>Contact Us</h2>
-    <p>If you have any questions or would like to get in touch with us, please fill out the form below:</p>
+  <main class="container">
+    <div class="grid-2">
+      <section class="panel">
+        <span class="eyebrow">Synced Biometric Intake</span>
+        <h1>Generate Personalized Coach Assessment</h1>
+        <p class="muted" style="margin-bottom:1rem;">Automatically attaches your saved TDEE, BMI, and target macros from the Metabolic Lab.</p>
 
-    <div class="section-card">
-      <form>
-        <label for="name">Name:</label><br>
-        <input type="text" id="name" name="name" required><br><br>
+        <form id="contact-form" class="form-grid" style="margin-top:0;">
+          <div class="form-field">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" required placeholder="Abhay Yadav" />
+          </div>
+          <div class="form-field">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-field">
+            <label for="c-focus">Primary Coaching Request</label>
+            <select id="c-focus">
+              <option value="Custom Recomp & Mess Diet Audit">Custom Recomp &amp; Hostel Mess Diet Audit</option>
+              <option value="Strength & Hypertrophy Split Programming">Strength &amp; Hypertrophy Split Programming</option>
+              <option value="Fat Loss Plateau Breakdown">Fat Loss Plateau Breakdown</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="c-sleep">Average Sleep (hrs/night)</label>
+            <input type="number" id="c-sleep" min="3" max="12" step="0.5" value="7" />
+          </div>
+          <div class="form-field form-full">
+            <label for="c-notes">Training Background / Equipment Constraints</label>
+            <textarea id="c-notes" rows="4" required placeholder="Share injury history, mess constraints, or target timeline..."></textarea>
+          </div>
+          <div class="form-field form-full" style="flex-direction:row;flex-wrap:wrap;gap:0.6rem;">
+            <button type="submit" class="btn btn-primary">Generate Assessment Ticket</button>
+            <button type="button" id="c-export" class="btn">Download Intake JSON</button>
+            <a href="https://abhayyadav0090.github.io/portfolio/#contact" target="_blank" rel="noopener" class="btn">Portfolio Contact &#8599;</a>
+          </div>
+        </form>
+      </section>
 
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email" required><br><br>
+      <aside class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+          <h2>Synced Readiness Snapshot</h2>
+          <span class="badge-slot" id="c-readiness">Score: 84/100</span>
+        </div>
+        <div id="c-snapshot" class="macro-legend" style="margin-bottom:1.25rem;"></div>
 
-        <label for="message">Message:</label><br>
-        <textarea id="message" name="message" rows="5" cols="40" required></textarea><br><br>
-
-        <input type="submit" value="Submit" class="btn">
-      </form>
-    </div>
-
-    <div class="section-card">
-      <h3>Other Ways to Reach Us</h3>
-      <p>You can also reach us at:</p>
-      <a href="https://abhayyadav0090.github.io/portfolio/#contact" class="btn">Visit Portfolio Contact</a>
+        <h2>Submitted Assessment Tickets</h2>
+        <div id="c-tickets" class="meal-list" style="margin-top:0.75rem;"></div>
+      </aside>
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 NutriFlex Gym. All rights reserved.</p>
+  <footer class="site-footer">
+    <span>NutriFlex Lab &bull; Assessment &amp; Biometric Portal</span>
+    <span class="mono">Local ticket log + structured JSON handoff</span>
   </footer>
 
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
