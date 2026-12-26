@@ -1,190 +1,176 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriFlex Lab &mdash; Metabolic TDEE, Diet &amp; Strength Analytics</title>
-  <meta name="description" content="B.Tech IT Final-Year Project: Mifflin-St Jeor metabolic TDEE engine, 7-day macro meal planner, progressive overload tracker, and biomechanics assessment." />
-  <meta name="theme-color" content="#070b0a" />
+  <title>NutriFlex &mdash; Calorie Calculator, Diet Log &amp; Workout Tracker</title>
+  <meta name="description" content="Calculate daily calories and macros, log hostel-friendly Indian meals, and track strength sets across splits." />
+  <meta name="theme-color" content="#14171a" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="app.js" defer></script>
 </head>
 <body data-page="home">
-  <div class="ambient-mesh" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="navbar">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12h4l3-7 4 14 3-7h4"/>
-          </svg>
-        </span>
-        <div>
-          <div class="brand-title">NutriFlex Lab</div>
-          <div class="brand-tag">Biometric Nutrition &amp; Strength Engine</div>
-        </div>
+        <span class="brand-accent" aria-hidden="true">NF</span>
+        <span>NutriFlex</span>
       </a>
 
-      <nav aria-label="Primary navigation">
+      <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="index.html" class="active">Metabolic Lab</a></li>
-          <li><a href="diet.html">7-Day Diet Planner</a></li>
-          <li><a href="exercise.html">Strength &amp; 1RM</a></li>
-          <li><a href="contact.html">Assessment Portal</a></li>
+          <li><a href="index.html" class="active">Calculator</a></li>
+          <li><a href="diet.html">Diet &amp; Food Log</a></li>
+          <li><a href="exercise.html">Workouts &amp; 1RM</a></li>
+          <li><a href="contact.html">Summary &amp; Share</a></li>
         </ul>
       </nav>
 
-      <div class="header-tools">
-        <button type="button" id="theme-toggle" class="btn btn-icon" aria-label="Toggle color theme" title="Toggle Light/Dark theme">
-          <span id="theme-icon">&#9790;</span>
-        </button>
-      </div>
+      <button type="button" id="theme-toggle" class="btn-theme" aria-label="Toggle theme" title="Switch Light / Charcoal">
+        <span id="theme-icon">&#9790;</span>
+      </button>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-banner panel">
-      <div>
-        <span class="eyebrow">B.Tech Final-Year Capstone &bull; Biometric Engine v2.0</span>
-        <h1>Precision Nutrition &amp; Progressive Overload Analytics</h1>
-        <p class="muted">
-          Compute BMR/TDEE with the Mifflin-St Jeor metabolic model, optimize daily Protein/Carbs/Fats, track live 7-day Indian gym &amp; hostel-mess meal macros, and log progressive overload training volume in one synchronized workspace.
+    <section class="intro-band">
+      <div class="intro-copy">
+        <span class="section-tag">Nutrition + Training Workspace</span>
+        <h1>Calculate your targets.<br>Log what you actually eat &amp; lift.</h1>
+        <p class="lead">
+          Set your height, weight, activity level, and goal once. Every change automatically updates your daily calorie budget across the meal logger and workout tracker.
         </p>
-        <div class="hero-cta-row">
-          <a href="diet.html" class="btn btn-primary">Open 7-Day Macro Planner &rarr;</a>
-          <a href="exercise.html" class="btn">Launch 1RM &amp; Workout Lab</a>
-          <a href="contact.html" class="btn">Book Assessment</a>
+        <div class="cta-group">
+          <a href="diet.html" class="btn btn-primary">Open Diet &amp; Food Log &rarr;</a>
+          <a href="exercise.html" class="btn btn-secondary">Track Workouts</a>
         </div>
       </div>
 
-      <div class="panel" style="background: var(--surface-2);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
-          <span class="kpi-label">Active User Biometrics</span>
-          <span id="bmi-pill" class="badge-slot">BMI --</span>
+      <div class="target-card">
+        <div class="card-head">
+          <span class="mono-label">DAILY TARGET</span>
+          <span class="status-badge" id="bmi-pill">BMI --</span>
         </div>
-        <div class="macro-vis-wrap" style="margin:0.4rem 0 0;">
-          <div class="donut-box">
+
+        <div class="target-hero">
+          <div class="donut-wrap">
             <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--bg)" stroke-width="14"/>
-              <circle id="ring-p" cx="60" cy="60" r="46" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="0"/>
-              <circle id="ring-c" cx="60" cy="60" r="46" fill="none" stroke="#38bdf8" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="0"/>
-              <circle id="ring-f" cx="60" cy="60" r="46" fill="none" stroke="#fbbf24" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="0"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--track)" stroke-width="14"/>
+              <circle id="ring-p" cx="60" cy="60" r="46" fill="none" stroke="var(--pro)" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="0"/>
+              <circle id="ring-c" cx="60" cy="60" r="46" fill="none" stroke="var(--carb)" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="0"/>
+              <circle id="ring-f" cx="60" cy="60" r="46" fill="none" stroke="var(--fat)" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="0"/>
             </svg>
-            <div class="donut-center">
+            <div class="donut-inner">
               <strong id="hero-kcal">2250</strong>
-              <span class="muted" style="font-size:0.72rem;">kcal/day</span>
+              <span>kcal / day</span>
             </div>
           </div>
-          <div class="macro-legend">
-            <div class="macro-row"><span><i class="swatch" style="background:#10b981"></i>Protein</span><strong class="mono" id="hero-pro">-- g</strong></div>
-            <div class="macro-row"><span><i class="swatch" style="background:#38bdf8"></i>Carbs</span><strong class="mono" id="hero-carb">-- g</strong></div>
-            <div class="macro-row"><span><i class="swatch" style="background:#fbbf24"></i>Fats</span><strong class="mono" id="hero-fat">-- g</strong></div>
+
+          <div class="macro-list">
+            <div class="m-item"><span><i class="dot" style="background:var(--pro)"></i>Protein</span><strong class="mono" id="hero-pro">-- g</strong></div>
+            <div class="m-item"><span><i class="dot" style="background:var(--carb)"></i>Carbs</span><strong class="mono" id="hero-carb">-- g</strong></div>
+            <div class="m-item"><span><i class="dot" style="background:var(--fat)"></i>Fats</span><strong class="mono" id="hero-fat">-- g</strong></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Metabolic KPI Row -->
-    <section class="grid-4" aria-label="Metabolic outputs">
-      <div class="kpi-box">
-        <div class="kpi-label">Basal Metabolic Rate</div>
-        <div class="kpi-value" id="out-bmr">--</div>
-        <div class="kpi-sub">kcal resting energy expenditure</div>
+    <section class="stats-row" aria-label="Calculated metrics">
+      <div class="stat-tile">
+        <span class="mono-label">Resting BMR</span>
+        <strong class="stat-num" id="out-bmr">--</strong>
+        <span class="stat-note">Baseline calories at rest</span>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Maintenance TDEE</div>
-        <div class="kpi-value" id="out-tdee">--</div>
-        <div class="kpi-sub">Activity-adjusted daily burn</div>
+      <div class="stat-tile">
+        <span class="mono-label">Maintenance Burn</span>
+        <strong class="stat-num" id="out-tdee">--</strong>
+        <span class="stat-note">Including training activity</span>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Hydration Target</div>
-        <div class="kpi-value" id="out-water">-- L</div>
-        <div class="kpi-sub">Weight + workout fluid intake</div>
+      <div class="stat-tile">
+        <span class="mono-label">Water Goal</span>
+        <strong class="stat-num" id="out-water">-- L</strong>
+        <span class="stat-note">Daily hydration guide</span>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">8-Week Trajectory</div>
-        <div class="kpi-value" id="out-delta">-- kg</div>
-        <div class="kpi-sub" id="out-goal-note">Projected body mass shift</div>
+      <div class="stat-tile">
+        <span class="mono-label">Logged Today</span>
+        <strong class="stat-num" id="out-logged">0 kcal</strong>
+        <span class="stat-note" id="out-logged-sub">0g protein · 0 exercises done</span>
       </div>
     </section>
 
-    <!-- Interactive Biometric Modeler + 8-Week Projection Curve -->
-    <section class="grid-2">
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2>Biometric &amp; TDEE Calibrator</h2>
-          <span class="badge-slot">Mifflin-St Jeor</span>
+    <section class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>Body &amp; Goal Inputs</h2>
+          <span class="mono-label">Auto-Saved</span>
         </div>
-        <p class="muted" style="margin-top:0.25rem;">Updates synchronize automatically with your 7-Day Diet Planner.</p>
-
         <form id="bio-form" class="form-grid">
-          <div class="form-field">
+          <div class="field">
             <label for="bio-age">Age (years)</label>
-            <input type="number" id="bio-age" min="15" max="80" value="21" />
+            <input type="number" id="bio-age" min="15" max="80" value="20" />
           </div>
-          <div class="form-field">
-            <label for="bio-sex">Biological Sex</label>
+          <div class="field">
+            <label for="bio-sex">Sex</label>
             <select id="bio-sex">
               <option value="male">Male</option>
               <option value="female">Female</option>
             </select>
           </div>
-          <div class="form-field">
+          <div class="field">
             <label for="bio-height">Height (cm)</label>
             <input type="number" id="bio-height" min="120" max="230" value="175" />
           </div>
-          <div class="form-field">
+          <div class="field">
             <label for="bio-weight">Weight (kg)</label>
             <input type="number" id="bio-weight" min="35" max="180" step="0.5" value="68" />
           </div>
-          <div class="form-field">
-            <label for="bio-activity">Training Frequency</label>
+          <div class="field">
+            <label for="bio-activity">Weekly Activity</label>
             <select id="bio-activity">
-              <option value="1.2">Sedentary (Desk / Minimal)</option>
-              <option value="1.375">Light Active (1–3 days/wk)</option>
+              <option value="1.2">Mostly Desk / Minimal</option>
+              <option value="1.375">Light (1–3 sessions/wk)</option>
               <option value="1.55" selected>Moderate Gym (4–5 days/wk)</option>
               <option value="1.725">High Volume (6 days/wk)</option>
             </select>
           </div>
-          <div class="form-field">
-            <label for="bio-goal">Target Phase</label>
+          <div class="field">
+            <label for="bio-goal">Goal</label>
             <select id="bio-goal">
-              <option value="cut">Fat Loss Cut (-450 kcal)</option>
-              <option value="recomp" selected>Body Recomp (Maintenance)</option>
-              <option value="bulk">Lean Bulk (+320 kcal)</option>
+              <option value="cut">Fat Loss (-400 kcal)</option>
+              <option value="recomp" selected>Maintain / Recomp</option>
+              <option value="bulk">Lean Gain (+300 kcal)</option>
             </select>
           </div>
-          <div class="form-field form-full">
-            <label for="bio-pref">Default Dietary Mode</label>
+          <div class="field field-full">
+            <label for="bio-pref">Default Meal Preference</label>
             <select id="bio-pref">
-              <option value="all">Mixed (Balanced Mess + Gym)</option>
-              <option value="veg">Strictly Vegetarian</option>
+              <option value="all">Mixed (Eggs / Chicken + Veg)</option>
+              <option value="veg">Vegetarian Only</option>
             </select>
           </div>
         </form>
       </div>
 
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2>8-Week Mass Projection Model</h2>
-          <span class="badge-slot">7,700 kcal/kg Model</span>
+      <div class="card">
+        <div class="card-head">
+          <h2>Weekly Calorie Balance</h2>
+          <span class="mono-label" id="pace-tag">Maintenance</span>
         </div>
-        <p class="muted" style="margin-top:0.25rem;">Projected weight trajectory assuming 85% dietary adherence.</p>
-        <div class="canvas-box">
-          <canvas id="traj-chart" width="520" height="235" aria-label="8-week body weight projection chart"></canvas>
+        <p class="muted">Projected weekly weight shift based on consistent calorie intake.</p>
+        <div class="chart-box">
+          <canvas id="traj-chart" width="520" height="220" aria-label="8-week trend line"></canvas>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <span>NutriFlex Lab &bull; B.Tech IT Final-Year Project by <a href="https://github.com/abhayyadav0090/Nutri-Flex" target="_blank" rel="noopener">Abhay Yadav</a></span>
-    <span class="mono">Mifflin-St Jeor + Epley 1RM + Local Persistence</span>
+  <footer class="footer">
+    <span>NutriFlex &bull; Practical Nutrition &amp; Workout Tracker</span>
+    <span class="mono">Built by <a href="https://github.com/abhayyadav0090/Nutri-Flex" target="_blank" rel="noopener">Abhay Yadav</a></span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

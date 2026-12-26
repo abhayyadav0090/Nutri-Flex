@@ -1,12 +1,12 @@
-# NutriFlex Lab — Metabolic Nutrition & Strength Analytics Platform
+# NutriFlex
 
-Redesigned into a multi-route B.Tech IT Final-Year Health-Tech Capstone with synchronized client-side metabolic math, dynamic nutrition tracking, and strength analytics.
+A local-first calorie calculator, Indian mess/gym meal logger, and workout tracker built with HTML, CSS, and vanilla JavaScript.
 
-## Core Modules
+## Pages
 
-- **Metabolic & Biometric Lab (`index.html`)**: Computes BMR/TDEE via the **Mifflin-St Jeor** equation, target calories/macros (`Cut`, `Body Recomp`, `Lean Bulk`), hydration goals, live SVG macro breakdown ring, and an 8-week weight trajectory `<canvas>` curve.
-- **Dynamic 7-Day Diet Planner (`diet.html`)**: Indian gym & hostel-mess friendly meal planner with Vegetarian mode filtering, alternative meal swaps, live eaten macro progress bars, and auto-aggregated weekly grocery checklist.
-- **Progressive Overload & 1RM Engine (`exercise.html`)**: 3-Day Full Split & 4-Day Upper/Lower logger with **Epley 1-Rep Max** estimator, training load zones (`65%–90%`), per-exercise tonnage persistence, muscle stimulus bars, and an inter-set rest timer.
-- **Biometric Assessment Portal (`contact.html`)**: Attaches calibrated TDEE/BMI metrics into structured assessment tickets with local history and JSON export.
+- **Calculator (`index.html`)**: Computes resting BMR, maintenance calories, target macros (`Protein / Carbs / Fats`), hydration goal, BMI, and summarizes today's logged intake.
+- **Diet & Food Log (`diet.html`)**: 7-day Veg/Mixed planner with meal swaps, one-click hostel/gym food items, custom macro entry, live progress bars, and grocery checklist.
+- **Workouts & 1RM (`exercise.html`)**: 3-day full body and 4-day upper/lower logs, custom exercise adder, working kg/reps tracking, Epley 1RM estimator, and rest timer.
+- **Summary & Share (`contact.html`)**: Generates a clean text or JSON check-in summary from your saved data for clipboard copy or email.
 
 **Live Demo:** https://abhayyadav0090.github.io/Nutri-Flex/

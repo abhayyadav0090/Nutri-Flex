@@ -1,108 +1,93 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriFlex Lab &mdash; Biometric Assessment &amp; Consultation Portal</title>
-  <meta name="description" content="Submit fitness coaching intake with synced BMR, TDEE, BMI metrics and persistent local consultation log." />
-  <meta name="theme-color" content="#070b0a" />
+  <title>NutriFlex &mdash; Summary &amp; Share</title>
+  <meta name="description" content="Review your saved calorie target, logged macros, workout sets, and export or email a clean training summary." />
+  <meta name="theme-color" content="#14171a" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="app.js" defer></script>
 </head>
 <body data-page="contact">
-  <div class="ambient-mesh" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="navbar">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12h4l3-7 4 14 3-7h4"/>
-          </svg>
-        </span>
-        <div>
-          <div class="brand-title">NutriFlex Lab</div>
-          <div class="brand-tag">Biometric Nutrition &amp; Strength Engine</div>
-        </div>
+        <span class="brand-accent" aria-hidden="true">NF</span>
+        <span>NutriFlex</span>
       </a>
 
-      <nav aria-label="Primary navigation">
+      <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="index.html">Metabolic Lab</a></li>
-          <li><a href="diet.html">7-Day Diet Planner</a></li>
-          <li><a href="exercise.html">Strength &amp; 1RM</a></li>
-          <li><a href="contact.html" class="active">Assessment Portal</a></li>
+          <li><a href="index.html">Calculator</a></li>
+          <li><a href="diet.html">Diet &amp; Food Log</a></li>
+          <li><a href="exercise.html">Workouts &amp; 1RM</a></li>
+          <li><a href="contact.html" class="active">Summary &amp; Share</a></li>
         </ul>
       </nav>
 
-      <div class="header-tools">
-        <button type="button" id="theme-toggle" class="btn btn-icon" aria-label="Toggle color theme" title="Toggle theme">
-          <span id="theme-icon">&#9790;</span>
-        </button>
-      </div>
+      <button type="button" id="theme-toggle" class="btn-theme" aria-label="Toggle theme" title="Switch Light / Charcoal">
+        <span id="theme-icon">&#9790;</span>
+      </button>
     </div>
   </header>
 
   <main class="container">
-    <div class="grid-2">
-      <section class="panel">
-        <span class="eyebrow">Synced Biometric Intake</span>
-        <h1>Generate Personalized Coach Assessment</h1>
-        <p class="muted" style="margin-bottom:1rem;">Automatically attaches your saved TDEE, BMI, and target macros from the Metabolic Lab.</p>
+    <div class="two-col">
+      <section class="card">
+        <span class="section-tag">Share or Backup</span>
+        <h1>Export Check-In Summary</h1>
+        <p class="muted" style="margin-bottom:1rem;">Combines your calculator targets, logged food, and weekly workout sets so you can copy or email it directly—no backend server required.</p>
 
         <form id="contact-form" class="form-grid" style="margin-top:0;">
-          <div class="form-field">
-            <label for="c-name">Full Name</label>
+          <div class="field">
+            <label for="c-name">Name</label>
             <input type="text" id="c-name" required placeholder="Abhay Yadav" />
           </div>
-          <div class="form-field">
-            <label for="c-email">Email Address</label>
-            <input type="email" id="c-email" required placeholder="you@example.com" />
+          <div class="field">
+            <label for="c-sleep">Avg Sleep (hrs)</label>
+            <input type="number" id="c-sleep" min="3" max="12" step="0.5" value="7.5" />
           </div>
-          <div class="form-field">
-            <label for="c-focus">Primary Coaching Request</label>
+          <div class="field field-full">
+            <label for="c-focus">Training Note / Goal</label>
             <select id="c-focus">
-              <option value="Custom Recomp & Mess Diet Audit">Custom Recomp &amp; Hostel Mess Diet Audit</option>
-              <option value="Strength & Hypertrophy Split Programming">Strength &amp; Hypertrophy Split Programming</option>
-              <option value="Fat Loss Plateau Breakdown">Fat Loss Plateau Breakdown</option>
+              <option value="Hostel Mess Diet + Recomp">Hostel Mess Diet + Recomp</option>
+              <option value="Lean Muscle & Strength Progression">Lean Muscle &amp; Strength Progression</option>
+              <option value="Fat Loss & Conditioning">Fat Loss &amp; Conditioning</option>
             </select>
           </div>
-          <div class="form-field">
-            <label for="c-sleep">Average Sleep (hrs/night)</label>
-            <input type="number" id="c-sleep" min="3" max="12" step="0.5" value="7" />
+          <div class="field field-full">
+            <label for="c-notes">Equipment, Schedule, or Diet Notes</label>
+            <textarea id="c-notes" rows="4" placeholder="Note any injuries, mess timing limits, or lifts you want to emphasize..."></textarea>
           </div>
-          <div class="form-field form-full">
-            <label for="c-notes">Training Background / Equipment Constraints</label>
-            <textarea id="c-notes" rows="4" required placeholder="Share injury history, mess constraints, or target timeline..."></textarea>
-          </div>
-          <div class="form-field form-full" style="flex-direction:row;flex-wrap:wrap;gap:0.6rem;">
-            <button type="submit" class="btn btn-primary">Generate Assessment Ticket</button>
-            <button type="button" id="c-export" class="btn">Download Intake JSON</button>
-            <a href="https://abhayyadav0090.github.io/portfolio/#contact" target="_blank" rel="noopener" class="btn">Portfolio Contact &#8599;</a>
+          <div class="field field-full btn-row">
+            <button type="button" id="c-copy" class="btn btn-primary">Copy Check-In Text</button>
+            <button type="button" id="c-email" class="btn btn-secondary">Open in Email Client</button>
+            <button type="button" id="c-export" class="btn btn-secondary">Download JSON Backup</button>
           </div>
         </form>
       </section>
 
-      <aside class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
-          <h2>Synced Readiness Snapshot</h2>
-          <span class="badge-slot" id="c-readiness">Score: 84/100</span>
+      <aside class="card">
+        <div class="card-head">
+          <h2>Live Local Snapshot</h2>
+          <span class="status-badge">Synced from storage</span>
         </div>
-        <div id="c-snapshot" class="macro-legend" style="margin-bottom:1.25rem;"></div>
+        <div id="c-snapshot" class="macro-list" style="margin-bottom:1.1rem;"></div>
 
-        <h2>Submitted Assessment Tickets</h2>
-        <div id="c-tickets" class="meal-list" style="margin-top:0.75rem;"></div>
+        <h3>Ready-to-Share Summary Preview</h3>
+        <pre id="c-preview" class="summary-pre"></pre>
       </aside>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <span>NutriFlex Lab &bull; Assessment &amp; Biometric Portal</span>
-    <span class="mono">Local ticket log + structured JSON handoff</span>
+  <footer class="footer">
+    <span>NutriFlex &bull; Local-First Training Summary</span>
+    <span class="mono">Built by <a href="https://github.com/abhayyadav0090/Nutri-Flex" target="_blank" rel="noopener">Abhay Yadav</a></span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

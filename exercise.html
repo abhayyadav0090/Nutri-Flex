@@ -1,114 +1,119 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriFlex Lab &mdash; Progressive Overload &amp; 1RM Engine</title>
-  <meta name="description" content="Biomechanics split planner, Epley & Brzycki 1-Rep Max calculator, inter-set rest timer, and per-exercise volume overload logger." />
-  <meta name="theme-color" content="#070b0a" />
+  <title>NutriFlex &mdash; Workout Log &amp; 1RM Calculator</title>
+  <meta name="description" content="Log sets, reps, and weights across 3-day or 4-day splits, add custom exercises, calculate 1-rep max, and time rest periods." />
+  <meta name="theme-color" content="#14171a" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="app.js" defer></script>
 </head>
 <body data-page="exercise">
-  <div class="ambient-mesh" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="navbar">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12h4l3-7 4 14 3-7h4"/>
-          </svg>
-        </span>
-        <div>
-          <div class="brand-title">NutriFlex Lab</div>
-          <div class="brand-tag">Biometric Nutrition &amp; Strength Engine</div>
-        </div>
+        <span class="brand-accent" aria-hidden="true">NF</span>
+        <span>NutriFlex</span>
       </a>
 
-      <nav aria-label="Primary navigation">
+      <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="index.html">Metabolic Lab</a></li>
-          <li><a href="diet.html">7-Day Diet Planner</a></li>
-          <li><a href="exercise.html" class="active">Strength &amp; 1RM</a></li>
-          <li><a href="contact.html">Assessment Portal</a></li>
+          <li><a href="index.html">Calculator</a></li>
+          <li><a href="diet.html">Diet &amp; Food Log</a></li>
+          <li><a href="exercise.html" class="active">Workouts &amp; 1RM</a></li>
+          <li><a href="contact.html">Summary &amp; Share</a></li>
         </ul>
       </nav>
 
-      <div class="header-tools">
-        <button type="button" id="theme-toggle" class="btn btn-icon" aria-label="Toggle color theme" title="Toggle theme">
-          <span id="theme-icon">&#9790;</span>
-        </button>
-      </div>
+      <button type="button" id="theme-toggle" class="btn-theme" aria-label="Toggle theme" title="Switch Light / Charcoal">
+        <span id="theme-icon">&#9790;</span>
+      </button>
     </div>
   </header>
 
   <main class="container">
-    <section class="grid-4">
-      <div class="kpi-box">
-        <div class="kpi-label">Active Split Volume</div>
-        <div class="kpi-value" id="ex-total-vol">0 kg</div>
-        <div class="kpi-sub">Total weekly tonnage logged</div>
+    <section class="stats-row">
+      <div class="stat-tile">
+        <span class="mono-label">Weekly Volume</span>
+        <strong class="stat-num" id="ex-total-vol">0 kg</strong>
+        <span class="stat-note">Total weight &times; reps logged</span>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Estimated 1RM (Epley)</div>
-        <div class="kpi-value" id="ex-1rm-val">82.5 kg</div>
-        <div class="kpi-sub" id="ex-1rm-sub">85% working load: 70 kg</div>
+      <div class="stat-tile">
+        <span class="mono-label">Estimated 1RM (Epley)</span>
+        <strong class="stat-num" id="ex-1rm-val">81.7 kg</strong>
+        <span class="stat-note" id="ex-1rm-sub">85% working load: 69.4 kg</span>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Rest Interval Timer</div>
-        <div class="kpi-value mono" id="rest-timer-val">01:30</div>
-        <div style="display:flex;gap:0.35rem;margin-top:0.35rem;">
-          <button type="button" class="btn btn-xs" id="rest-start">Start 90s</button>
-          <button type="button" class="btn btn-xs" id="rest-toggle-dur">60s</button>
-          <button type="button" class="btn btn-xs" id="rest-reset">Reset</button>
+      <div class="stat-tile">
+        <span class="mono-label">Rest Timer</span>
+        <strong class="stat-num mono" id="rest-timer-val">01:30</strong>
+        <div class="btn-row" style="margin-top:0.35rem;">
+          <button type="button" class="btn btn-xs btn-primary" id="rest-start">Start 90s</button>
+          <button type="button" class="btn btn-xs btn-secondary" id="rest-toggle-dur">60s</button>
+          <button type="button" class="btn btn-xs btn-secondary" id="rest-reset">Reset</button>
         </div>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">1RM Strength Estimator</div>
-        <div style="display:flex;gap:0.4rem;margin-top:0.4rem;">
+      <div class="stat-tile">
+        <span class="mono-label">1RM Inputs</span>
+        <div class="two-mini">
           <input type="number" id="calc-wt" value="70" min="5" max="400" aria-label="Weight in kg" placeholder="kg" />
           <input type="number" id="calc-reps" value="5" min="1" max="20" aria-label="Reps" placeholder="reps" />
         </div>
-        <div class="kpi-sub" style="margin-top:0.35rem;">Weight (kg) &times; Clean Reps</div>
+        <span class="stat-note">Weight (kg) &times; clean reps</span>
       </div>
     </section>
 
-    <div class="grid-2" style="grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);">
-      <section class="panel">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+    <div class="two-col" style="grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.85fr);">
+      <section class="card">
+        <div class="row-between" style="margin-bottom:0.9rem;">
           <div>
-            <h2>Progressive Overload Workout Logger</h2>
-            <p class="muted">Log working sets (kg &times; reps) cleanly &mdash; saves automatically.</p>
+            <h2>Workout Logger</h2>
+            <p class="muted">Edit your working weight and reps — add extra exercises below any day.</p>
           </div>
           <div class="pill-bar" style="margin-bottom:0;" id="split-tabs">
-            <button type="button" class="pill active" data-split="3day">3-Day Full Split</button>
+            <button type="button" class="pill active" data-split="3day">3-Day Full Body</button>
             <button type="button" class="pill" data-split="4day">4-Day Upper/Lower</button>
           </div>
         </div>
 
         <div class="pill-bar" id="workout-day-tabs"></div>
         <div id="ex-list" class="ex-list"></div>
+
+        <form id="add-ex-form" class="add-ex-form">
+          <input type="text" id="ax-name" maxlength="60" required placeholder="Add exercise (e.g. Lat Pulldown, Barbell Curl)…" aria-label="Exercise name" />
+          <select id="ax-muscle" aria-label="Muscle group">
+            <option value="Chest">Chest</option>
+            <option value="Back">Back</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Arms">Arms</option>
+            <option value="Quads">Quads</option>
+            <option value="Hamstrings">Hamstrings</option>
+            <option value="Core">Core</option>
+          </select>
+          <input type="number" id="ax-sets" min="1" max="10" value="3" aria-label="Sets" title="Sets" />
+          <input type="number" id="ax-kg" min="0" max="400" value="25" aria-label="Weight kg" title="Weight (kg)" />
+          <button type="submit" class="btn btn-primary">+ Add</button>
+        </form>
       </section>
 
-      <aside class="panel">
-        <h2>Muscle Stimulus Distribution</h2>
-        <p class="muted" style="margin-top:0.25rem;">Relative weekly set allocation across primary kinetic chains.</p>
+      <aside class="card">
+        <h2>Muscle Distribution</h2>
+        <p class="muted">Weekly sets across primary groups.</p>
         <div id="muscle-bars" class="muscle-bars"></div>
 
-        <h2 style="margin-top:1.4rem;">1RM Training Load Zones</h2>
-        <div id="rm-zones" class="macro-legend" style="margin-top:0.65rem;"></div>
+        <h2 style="margin-top:1.4rem;">Load Percentages</h2>
+        <div id="rm-zones" class="macro-list" style="margin-top:0.65rem;"></div>
       </aside>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <span>NutriFlex Lab &bull; Strength &amp; Progressive Overload Tracker</span>
-    <span class="mono">Epley 1RM Formula + Audio Rest Timer</span>
+  <footer class="footer">
+    <span>NutriFlex &bull; Workout &amp; 1RM Log</span>
+    <span class="mono">Built by <a href="https://github.com/abhayyadav0090/Nutri-Flex" target="_blank" rel="noopener">Abhay Yadav</a></span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
